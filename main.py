@@ -11,8 +11,20 @@ def afficher_menu():
 def executer_menu():
     while True:
         afficher_menu()
-        choix = input("Votre choix : ").strip()
+        try:
+            choix = input("Votre choix : ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print("\nAu revoir.")
+            break
+
+        if choix == "0":
+            print("Au revoir.")
+            break
         if choix in {"1", "2", "3", "4"}:
             print("Module non encore branché.")
         else:
             print("Choix invalide, veuillez réessayer.")
+
+
+if __name__ == "__main__":
+    executer_menu()
