@@ -6,5 +6,5 @@ def charger(fichier):
     chemin = Path(fichier)
     if not chemin.exists():
         return []
-    with chemin.open() as f:
+    with chemin.open(encoding="utf-8") as f:
         return json.load(f)
