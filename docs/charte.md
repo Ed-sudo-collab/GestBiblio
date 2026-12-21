@@ -1,13 +1,14 @@
-# CHARTE D'ÉQUIPE — GestBiblio
+
+# Charte d'équipe — Projet GestBiblio
 
 ## 1. Présentation de l'équipe
 
 L'équipe est composée de quatre membres :
 
-- Joël : Coordinateur — GitHub : goumbrijoel777-rgb
-- Judicaël : Intégrateur — GitHub : Ed-sudo-collab
-- Edson : Responsable qualité — GitHub : supermanouaga-ai
-- Murielle OUÉDRAOGO : Documentaliste — GitHub : MimiDuboule
+- GOUMBRI Joël : Coordinateur — Module : Livres — GitHub : goumbrijoel777-rgb
+- ZERBO Judicaël : Intégrateur — Module : Membres — GitHub : Ed-sudo-collab
+- KABRÉ Edson : Responsable qualité — Module : Emprunts — GitHub : supermanouaga-ai
+- OUÉDRAOGO Murielle : Documentaliste du jalon 1 et responsable Statistiques — Module : Statistiques — GitHub : MimiDuboule
 
 ## 2. Organisation du travail
 
@@ -33,4 +34,5 @@ Le dépôt GitHub du projet est : https://github.com/Ed-sudo-collab/GestBiblio
 
 Les modifications sont réalisées sur des branches distinctes. Chaque tâche correspond à une branche et à une Pull Request.
 
-Aucun membre ne doit pousser directement ses modifications sur la branche principale `main`.
+Aucun membre ne doit pousser directement ses modifications sur la branche principale main.
+
