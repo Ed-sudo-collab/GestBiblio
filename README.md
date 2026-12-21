@@ -41,5 +41,5 @@ Les contributions sont développées sur des branches Git distinctes, puis propo
 
 ## 7. État d'avancement
 
-Le projet est en cours de développement. Les fonctionnalités et la documentation seront complétées progressivement au fil des jalons.# GestBiblio
-Application de gestion de bibliotheque
+Le projet est en cours de développement. Les fonctionnalités et la documentation seront complétées progressivement au fil des jalons.
+
