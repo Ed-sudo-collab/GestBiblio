@@ -36,3 +36,8 @@ Les modifications sont réalisées sur des branches distinctes. Chaque tâche co
 
 Aucun membre ne doit pousser directement ses modifications sur la branche principale main.
 
+## 6. Nos engagements
+
+- Je tiens mes cartes Trello à jour.
+- Je préviens l'équipe si je ne peux pas tenir une tâche.
+
