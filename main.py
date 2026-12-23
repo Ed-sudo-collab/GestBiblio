@@ -1,3 +1,11 @@
+from membres import (
+    desinscrire_membre,
+    inscrire_membre,
+    lister_membres,
+    modifier_membre,
+)
+
+
 def afficher_menu():
     print("\n---------- GESTBIBLIO ----------")
     print("1. Gestion des livres")
@@ -6,6 +14,27 @@ def afficher_menu():
     print("4. Statistiques")
     print("0. Quitter")
     print("--------------------------------")
+
+
+def _afficher_membres(membres):
+    if not membres:
+        print("Aucun membre trouvé.")
+        return
+    for membre in membres:
+        statut = "Actif" if membre.get("actif", True) else "Désinscrit"
+        print(
+            f"[{membre['id']}] {membre['prenom']} {membre['nom']} "
+            f"— {membre['email']} [{statut}]"
+        )
+
+
+def _lire_id(message):
+    valeur = input(message).strip()
+    try:
+        return int(valeur)
+    except ValueError:
+        print("Identifiant invalide.")
+        return None
 
 
 def executer_menu():
@@ -20,7 +49,9 @@ def executer_menu():
         if choix == "0":
             print("Au revoir.")
             break
-        if choix in {"1", "2", "3", "4"}:
+        if choix == "2":
+            menu_membres()
+        elif choix in {"1", "3", "4"}:
             print("Module non encore branché.")
         else:
             print("Choix invalide, veuillez réessayer.")
@@ -37,13 +68,33 @@ def menu_membres():
         choix = input("Votre choix : ").strip()
 
         if choix == "1":
-            print("Inscrire un membre (à relier)")
+            nom = input("Nom : ").strip()
+            prenom = input("Prénom : ").strip()
+            email = input("Email : ").strip()
+            membre = inscrire_membre(nom, prenom, email)
+            print(f"Membre inscrit : [{membre['id']}] {membre['prenom']} {membre['nom']}")
         elif choix == "2":
-            print("Afficher les membres (à relier)")
+            _afficher_membres(lister_membres())
         elif choix == "3":
-            print("Modifier un membre (à relier)")
+            id_membre = _lire_id("Identifiant du membre : ")
+            if id_membre is None:
+                continue
+            nom = input("Nouveau nom (laisser vide pour garder) : ").strip() or None
+            prenom = input("Nouveau prénom (laisser vide pour garder) : ").strip() or None
+            email = input("Nouvel email (laisser vide pour garder) : ").strip() or None
+            membre = modifier_membre(id_membre, nom=nom, prenom=prenom, email=email)
+            if membre is None:
+                print("Membre introuvable.")
+            else:
+                print(f"Membre modifié : [{membre['id']}] {membre['prenom']} {membre['nom']}")
         elif choix == "4":
-            print("Désinscrire un membre (à relier)")
+            id_membre = _lire_id("Identifiant du membre : ")
+            if id_membre is None:
+                continue
+            if desinscrire_membre(id_membre):
+                print("Membre désinscrit.")
+            else:
+                print("Membre introuvable ou déjà désinscrit.")
         elif choix == "0":
             break
         else:
