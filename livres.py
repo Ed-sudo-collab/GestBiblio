@@ -19,3 +19,27 @@ def ajouter_livre(titre, auteur, annee, fichier=FICHIER):
 
 def lister_livres(fichier=FICHIER):
     return charger(fichier)
+
+
+def modifier_livre(id_livre, titre=None, auteur=None, annee=None, fichier=FICHIER):
+    livres = charger(fichier)
+    for livre in livres:
+        if livre["id"] == id_livre:
+            if titre is not None:
+                livre["titre"] = titre
+            if auteur is not None:
+                livre["auteur"] = auteur
+            if annee is not None:
+                livre["annee"] = annee
+            sauvegarder(fichier, livres)
+            return livre
+    return None
+
+
+def supprimer_livre(id_livre, fichier=FICHIER):
+    livres = charger(fichier)
+    restants = [livre for livre in livres if livre["id"] != id_livre]
+    if len(restants) == len(livres):
+        return False
+    sauvegarder(fichier, restants)
+    return True
