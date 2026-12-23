@@ -20,3 +20,18 @@ def inscrire_membre(nom, prenom, email, fichier=FICHIER):
 
 def lister_membres(fichier=FICHIER):
     return charger(fichier)
+
+
+def modifier_membre(id_membre, nom=None, prenom=None, email=None, fichier=FICHIER):
+    membres = charger(fichier)
+    for membre in membres:
+        if membre["id"] == id_membre:
+            if nom is not None:
+                membre["nom"] = nom
+            if prenom is not None:
+                membre["prenom"] = prenom
+            if email is not None:
+                membre["email"] = email
+            sauvegarder(fichier, membres)
+            return membre
+    return None
