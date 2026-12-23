@@ -16,3 +16,6 @@ def ajouter_livre(titre, auteur, annee, fichier=FICHIER):
     livres.append(livre)
     sauvegarder(fichier, livres)
     return livre
+
+def lister_livres(fichier=FICHIER):
+    return charger(fichier)
