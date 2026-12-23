@@ -35,3 +35,15 @@ def modifier_membre(id_membre, nom=None, prenom=None, email=None, fichier=FICHIE
             sauvegarder(fichier, membres)
             return membre
     return None
+
+
+def desinscrire_membre(id_membre, fichier=FICHIER):
+    membres = charger(fichier)
+    for membre in membres:
+        if membre["id"] == id_membre:
+            if not membre.get("actif", True):
+                return False
+            membre["actif"] = False
+            sauvegarder(fichier, membres)
+            return True
+    return False
