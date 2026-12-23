@@ -45,8 +45,11 @@ def supprimer_livre(id_livre, fichier=FICHIER):
     return True
 
 
-
 def rechercher_par_titre(titre, fichier=FICHIER):
     recherche = titre.strip().casefold()
     return [livre for livre in charger(fichier) if recherche in livre["titre"].casefold()]
 
+
+def rechercher_par_auteur(auteur, fichier=FICHIER):
+    recherche = auteur.strip().casefold()
+    return [livre for livre in charger(fichier) if recherche in livre["auteur"].casefold()]
