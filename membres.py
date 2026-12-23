@@ -16,3 +16,7 @@ def inscrire_membre(nom, prenom, email, fichier=FICHIER):
     membres.append(membre)
     sauvegarder(fichier, membres)
     return membre
+
+
+def lister_membres(fichier=FICHIER):
+    return charger(fichier)
