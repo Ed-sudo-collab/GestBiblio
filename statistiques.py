@@ -1,4 +1,5 @@
 from livres import lister_livres
+from membres import lister_membres
 from emprunts import FICHIER as FICHIER_EMPRUNTS
 from stockage import charger
 
@@ -27,6 +28,35 @@ def classer_livres_plus_empruntes():
     return sorted(
         classement,
         key=lambda livre: livre["nombre_emprunts"],
+        reverse=True
+    )
+
+
+
+def classer_membres_plus_actifs():
+    """Classe les membres selon leur nombre total d'emprunts."""
+    membres = lister_membres()
+    emprunts = charger(FICHIER_EMPRUNTS)
+
+    compteur = {}
+
+    for emprunt in emprunts:
+        membre_id = emprunt.get("membre_id")
+        compteur[membre_id] = compteur.get(membre_id, 0) + 1
+
+    classement = []
+
+    for membre in membres:
+        classement.append({
+            "id": membre["id"],
+            "nom": membre["nom"],
+            "prenom": membre["prenom"],
+            "nombre_emprunts": compteur.get(membre["id"], 0)
+        })
+
+    return sorted(
+        classement,
+        key=lambda membre: membre["nombre_emprunts"],
         reverse=True
     )
 
