@@ -56,7 +56,6 @@ Le menu principal GESTBIBLIO s'affiche. Saisir le numéro correspondant :
   - ajouter un livre (titre, auteur, année) ;
   - afficher la liste des livres ;
   - rechercher un livre par titre ou par auteur ;
-  - modifier ou supprimer un livre.
 - Saisir 0 pour revenir au menu principal.
 
 ### Gestion des membres (2)
