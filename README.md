@@ -43,3 +43,29 @@ Les contributions sont développées sur des branches Git distinctes, puis propo
 
 Le projet est en cours de développement. Les fonctionnalités et la documentation seront complétées progressivement au fil des jalons.
 
+## 8. Utilisation depuis le menu (Jalon 2)
+
+Lancer l'application avec la commande :
+
+python main.py
+
+Le menu principal GESTBIBLIO s'affiche. Saisir le numéro correspondant :
+
+### Gestion des livres (1)
+- Ouvrir le sous-menu Livres pour :
+  - ajouter un livre (titre, auteur, année) ;
+  - afficher la liste des livres ;
+  - rechercher un livre par titre ou par auteur ;
+  - modifier ou supprimer un livre.
+- Saisir 0 pour revenir au menu principal.
+
+### Gestion des membres (2)
+- Ouvrir le sous-menu Membres pour :
+  - inscrire/ajouter un membre ;
+  - afficher la liste des membres ;
+  - modifier les informations d'un membre ou le désinscrire.
+- Saisir 0 pour revenir au menu principal.
+
+### Quitter (0)
+- Saisir 0 depuis le menu principal pour fermer l'application proprement.
+
