@@ -23,3 +23,28 @@ def _verifier_livre_et_membre(livre_id, membre_id):
         raise ValueError(f"Le membre '{membre['nom']}' n'est pas actif.")
 
     return livres, livre, membres, membre
+
+
+def emprunter_livre(livre_id, membre_id, duree_jours=14):
+    livres, livre, _membres, _membre = _verifier_livre_et_membre(livre_id, membre_id)
+
+    emprunts = charger(FICHIER_EMPRUNTS)
+    nouvel_id = max((e.get("id", 0) for e in emprunts), default=0) + 1
+    date_emprunt = date.today()
+    date_retour_prevue = date_emprunt + timedelta(days=duree_jours)
+
+    emprunt = {
+        "id": nouvel_id,
+        "livre_id": livre_id,
+        "membre_id": membre_id,
+        "date_emprunt": date_emprunt.isoformat(),
+        "date_retour_prevue": date_retour_prevue.isoformat(),
+        "date_retour_effective": None,
+    }
+    emprunts.append(emprunt)
+    sauvegarder(FICHIER_EMPRUNTS, emprunts)
+
+    livre["disponible"] = False
+    sauvegarder(FICHIER_LIVRES, livres)
+
+    return emprunt
