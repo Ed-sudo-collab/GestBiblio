@@ -4,6 +4,8 @@ FICHIER = "data/membres.json"
 
 
 def inscrire_membre(nom, prenom, email, fichier=FICHIER):
+    if not email or not email.strip():
+        raise ValueError("L'adresse e-mail est obligatoire.")
     membres = charger(fichier)
     nouvel_id = max((membre["id"] for membre in membres), default=0) + 1
     membre = {
