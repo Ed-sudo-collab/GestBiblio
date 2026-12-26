@@ -47,3 +47,26 @@ def emprunter(livre_id, membre_id, duree_jours=14):
     sauvegarder(FICHIER_LIVRES, livres)
 
     return emprunt
+
+def _trouver_emprunt_actif(emprunts, emprunt_id):
+    emprunt = next((e for e in emprunts if e.get("id") == emprunt_id), None)
+    if emprunt is None or emprunt.get("date_retour_effective") is not None:
+        return None
+    return emprunt
+
+def rendre(emprunt_id):
+    emprunts = charger(FICHIER)
+    emprunt = _trouver_emprunt_actif(emprunts, emprunt_id)
+    if emprunt is None:
+        return None
+
+    emprunt["date_retour_effective"] = date.today().isoformat()
+    sauvegarder(FICHIER, emprunts)
+
+    livres = charger(FICHIER_LIVRES)
+    livre = next((l for l in livres if l.get("id") == emprunt.get("livre_id")), None)
+    if livre is not None:
+        livre["disponible"] = True
+        sauvegarder(FICHIER_LIVRES, livres)
+
+    return emprunt
