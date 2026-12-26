@@ -70,3 +70,7 @@ def rendre(emprunt_id):
         sauvegarder(FICHIER_LIVRES, livres)
 
     return emprunt
+def lister_emprunts_en_cours():
+    emprunts = charger(FICHIER)
+    return [e for e in emprunts if e.get("date_retour_effective") is None]
+
