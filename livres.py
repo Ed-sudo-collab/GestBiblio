@@ -11,6 +11,9 @@ def ajouter_livre(titre, auteur, annee, fichier=None):
     titre_nettoye = (titre or "").strip()
     if not titre_nettoye:
         raise ValueError("Le titre ne peut pas être vide.")
+    auteur_nettoye = (auteur or "").strip()
+    if not auteur_nettoye:
+         raise ValueError("L'auteur ne peut pas être vide.")
 
     chemin = _resoudre_fichier(fichier)
     livres = charger(chemin)
