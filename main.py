@@ -71,8 +71,11 @@ def executer_menu():
             menu_livres()
         elif choix == "2":
             menu_membres()
-        elif choix in {"3", "4"}:
+        elif choix == "3":
             print("Module non encore branché.")
+        elif choix == "4":
+            print("\n--- Menu Statistiques ---")
+            print("Module statistiques en cours d'intégration.")
         else:
             print("Choix invalide, veuillez réessayer.")
 
