@@ -22,6 +22,8 @@ def _verifier_livre_et_membre(livre_id, membre_id):
 
 
 def emprunter(livre_id, membre_id, duree_jours=14):
+    if duree_jours < 1:
+        return None
     resultat = _verifier_livre_et_membre(livre_id, membre_id)
     if resultat is None:
         return None
