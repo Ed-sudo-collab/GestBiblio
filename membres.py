@@ -4,6 +4,8 @@ FICHIER = "data/membres.json"
 
 
 def inscrire_membre(nom, prenom, email, fichier=FICHIER):
+    if not email or not email.strip():
+        raise ValueError("L'adresse e-mail est obligatoire.")
     membres = charger(fichier)
     nouvel_id = max((membre["id"] for membre in membres), default=0) + 1
     membre = {
@@ -34,8 +36,9 @@ def modifier_membre(id_membre, nom=None, prenom=None, email=None, fichier=FICHIE
                 membre["email"] = email
             sauvegarder(fichier, membres)
             return membre
-    return None
 
+    print("Membre introuvable.")
+    return None
 
 def desinscrire_membre(id_membre, fichier=FICHIER):
     membres = charger(fichier)
@@ -46,4 +49,6 @@ def desinscrire_membre(id_membre, fichier=FICHIER):
             membre["actif"] = False
             sauvegarder(fichier, membres)
             return True
+
+    print("Membre introuvable.")
     return False
