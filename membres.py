@@ -36,8 +36,9 @@ def modifier_membre(id_membre, nom=None, prenom=None, email=None, fichier=FICHIE
                 membre["email"] = email
             sauvegarder(fichier, membres)
             return membre
-    return None
 
+    print("Membre introuvable.")
+    return None
 
 def desinscrire_membre(id_membre, fichier=FICHIER):
     membres = charger(fichier)
@@ -48,4 +49,6 @@ def desinscrire_membre(id_membre, fichier=FICHIER):
             membre["actif"] = False
             sauvegarder(fichier, membres)
             return True
+
+    print("Membre introuvable.")
     return False
