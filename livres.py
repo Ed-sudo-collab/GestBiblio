@@ -3,57 +3,80 @@ from stockage import charger, sauvegarder
 FICHIER = "data/livres.json"
 
 
-def ajouter_livre(titre, auteur, annee, fichier=FICHIER):
-    livres = charger(fichier)
-    nouvel_id = max((livre["id"] for livre in livres), default=0) + 1
+def _resoudre_fichier(fichier):
+    return FICHIER if fichier is None else fichier
+
+
+def ajouter_livre(titre, auteur, annee, fichier=None):
+    titre_nettoye = (titre or "").strip()
+    if not titre_nettoye:
+        raise ValueError("Le titre ne peut pas être vide.")
+
+    chemin = _resoudre_fichier(fichier)
+    livres = charger(chemin)
+    nouvel_id = max((livre.get("id", 0) for livre in livres), default=0) + 1
     livre = {
         "id": nouvel_id,
-        "titre": titre,
+        "titre": titre_nettoye,
         "auteur": auteur,
         "annee": annee,
         "disponible": True,
     }
     livres.append(livre)
-    sauvegarder(fichier, livres)
+    sauvegarder(chemin, livres)
     return livre
 
-def lister_livres(fichier=FICHIER):
-    return charger(fichier)
+
+def lister_livres(fichier=None):
+    return charger(_resoudre_fichier(fichier))
 
 
-def modifier_livre(id_livre, titre=None, auteur=None, annee=None, fichier=FICHIER):
-    livres = charger(fichier)
+def modifier_livre(id_livre, titre=None, auteur=None, annee=None, fichier=None):
+    chemin = _resoudre_fichier(fichier)
+    livres = charger(chemin)
     for livre in livres:
-        if livre["id"] == id_livre:
+        if livre.get("id") == id_livre:
             if titre is not None:
-                livre["titre"] = titre
+                titre_nettoye = titre.strip()
+                if not titre_nettoye:
+                    raise ValueError("Le titre ne peut pas être vide.")
+                livre["titre"] = titre_nettoye
             if auteur is not None:
                 livre["auteur"] = auteur
             if annee is not None:
                 livre["annee"] = annee
-            sauvegarder(fichier, livres)
+            sauvegarder(chemin, livres)
             return livre
     return None
 
 
-def supprimer_livre(id_livre, fichier=FICHIER):
-    livres = charger(fichier)
-    restants = [livre for livre in livres if livre["id"] != id_livre]
+def supprimer_livre(id_livre, fichier=None):
+    chemin = _resoudre_fichier(fichier)
+    livres = charger(chemin)
+    restants = [livre for livre in livres if livre.get("id") != id_livre]
     if len(restants) == len(livres):
         return False
-    sauvegarder(fichier, restants)
+    sauvegarder(chemin, restants)
     return True
 
 
-def rechercher_par_titre(titre, fichier=FICHIER):
-    recherche = titre.strip().casefold()
+def rechercher_par_titre(titre, fichier=None):
+    recherche = (titre or "").strip().casefold()
     if not recherche:
         return []
-    return [livre for livre in charger(fichier) if recherche in livre["titre"].casefold()]
+    return [
+        livre
+        for livre in charger(_resoudre_fichier(fichier))
+        if recherche in (livre.get("titre") or "").casefold()
+    ]
 
 
-def rechercher_par_auteur(auteur, fichier=FICHIER):
-    recherche = auteur.strip().casefold()
+def rechercher_par_auteur(auteur, fichier=None):
+    recherche = (auteur or "").strip().casefold()
     if not recherche:
         return []
-    return [livre for livre in charger(fichier) if recherche in livre["auteur"].casefold()]
+    return [
+        livre
+        for livre in charger(_resoudre_fichier(fichier))
+        if recherche in (livre.get("auteur") or "").casefold()
+    ]
