@@ -1,0 +1,49 @@
+from datetime import date, timedelta
+
+from livres import FICHIER as FICHIER_LIVRES, lister_livres
+from membres import FICHIER as FICHIER_MEMBRES, lister_membres
+from stockage import charger, sauvegarder
+
+FICHIER = "data/emprunts.json"
+
+
+def _verifier_livre_et_membre(livre_id, membre_id):
+    livres = lister_livres()
+    livre = next((l for l in livres if l.get("id") == livre_id), None)
+    if livre is None or not livre.get("disponible", True):
+        return None
+
+    membres = lister_membres()
+    membre = next((m for m in membres if m.get("id") == membre_id), None)
+    if membre is None or not membre.get("actif", True):
+        return None
+
+    return livres, livre, membres, membre
+
+
+def emprunter(livre_id, membre_id, duree_jours=14):
+    resultat = _verifier_livre_et_membre(livre_id, membre_id)
+    if resultat is None:
+        return None
+
+    livres, livre, _membres, _membre = resultat
+    emprunts = charger(FICHIER)
+    nouvel_id = max((e.get("id", 0) for e in emprunts), default=0) + 1
+    date_emprunt = date.today()
+    date_retour_prevue = date_emprunt + timedelta(days=duree_jours)
+
+    emprunt = {
+        "id": nouvel_id,
+        "livre_id": livre_id,
+        "membre_id": membre_id,
+        "date_emprunt": date_emprunt.isoformat(),
+        "date_retour_prevue": date_retour_prevue.isoformat(),
+        "date_retour_effective": None,
+    }
+    emprunts.append(emprunt)
+    sauvegarder(FICHIER, emprunts)
+
+    livre["disponible"] = False
+    sauvegarder(FICHIER_LIVRES, livres)
+
+    return emprunt
