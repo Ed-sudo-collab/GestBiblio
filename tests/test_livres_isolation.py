@@ -1,16 +1,15 @@
 import livres
 
 
-def _preparer_fichier_livres(tmp_path, monkeypatch, contenu_initial=None):
+def _preparer_fichier_livres(tmp_path, contenu_initial=None):
     fichier_test = tmp_path / "livres.json"
     if contenu_initial is not None:
         fichier_test.write_text(contenu_initial, encoding="utf-8")
-    monkeypatch.setattr(livres, "FICHIER", str(fichier_test))
     return str(fichier_test)
 
 
-def test_ajouter_et_lister_livres(tmp_path, monkeypatch):
-    fichier = _preparer_fichier_livres(tmp_path, monkeypatch)
+def test_ajouter_et_lister_livres(tmp_path):
+    fichier = _preparer_fichier_livres(tmp_path)
 
     livre = livres.ajouter_livre("Histoire du Faso", "Babacar Leye", 2018, fichier=fichier)
     assert livre["id"] == 1
@@ -23,8 +22,8 @@ def test_ajouter_et_lister_livres(tmp_path, monkeypatch):
     assert liste[0]["titre"] == "Histoire du Faso"
 
 
-def test_rechercher_par_titre_et_auteur(tmp_path, monkeypatch):
-    fichier = _preparer_fichier_livres(tmp_path, monkeypatch)
+def test_rechercher_par_titre_et_auteur(tmp_path):
+    fichier = _preparer_fichier_livres(tmp_path)
 
     livres.ajouter_livre("Mémoires de Ouaga", "Ghislain Zongo", 2020, fichier=fichier)
     livres.ajouter_livre("Initiation à Python", "Lamine Zare", 2022, fichier=fichier)
@@ -38,8 +37,8 @@ def test_rechercher_par_titre_et_auteur(tmp_path, monkeypatch):
     assert res_auteur[0]["auteur"] == "Ghislain Zongo"
 
 
-def test_recherche_sans_resultat(tmp_path, monkeypatch):
-    fichier = _preparer_fichier_livres(tmp_path, monkeypatch)
+def test_recherche_sans_resultat(tmp_path):
+    fichier = _preparer_fichier_livres(tmp_path)
 
     livres.ajouter_livre("Atlas des Savanes", "Babacar Leye", 2019, fichier=fichier)
 
