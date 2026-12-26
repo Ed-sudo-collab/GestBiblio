@@ -80,3 +80,14 @@ def rechercher_par_auteur(auteur, fichier=None):
         for livre in charger(_resoudre_fichier(fichier))
         if recherche in (livre.get("auteur") or "").casefold()
     ]
+
+def afficher_resultats_recherche(livres, message_vide="Aucun livre trouvé."):
+    if not livres:
+        print(message_vide)
+        return []
+    for livre in livres:
+        print(
+            f"[{livre.get('id')}] {livre.get('titre')} — "
+            f"{livre.get('auteur')} ({livre.get('annee')})"
+        )
+    return livres
