@@ -85,7 +85,9 @@ def calculer_jours_retard(emprunt, date_reference=None):
         date_reference = date.today()
     elif isinstance(date_reference, str):
         date_reference = date.fromisoformat(date_reference)
-    return max((date_reference - date.fromisoformat(echeance)).days, 0)
+    if isinstance(echeance, str):
+        echeance = date.fromisoformat(echeance)
+    return max((date_reference - echeance).days, 0)
 
 
 def lister_retards(date_reference=None):
