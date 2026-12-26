@@ -70,3 +70,19 @@ def rendre(emprunt_id):
         sauvegarder(FICHIER_LIVRES, livres)
 
     return emprunt
+def lister_emprunts_en_cours():
+    emprunts = charger(FICHIER)
+    return [e for e in emprunts if e.get("date_retour_effective") is None]
+
+def lister_retards(date_reference=None):
+    aujourd_hui = date.fromisoformat(date_reference) if isinstance(date_reference, str) else (date_reference or date.today())
+    retards = []
+    for emprunt in lister_emprunts_en_cours():
+        echeance_str = emprunt.get("date_retour_prevue")
+        if not echeance_str:
+            continue
+        echeance = date.fromisoformat(echeance_str) if isinstance(echeance_str, str) else echeance_str
+        if echeance < aujourd_hui:
+            retards.append(emprunt)
+    return retards
+
