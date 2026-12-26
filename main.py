@@ -78,7 +78,9 @@ def executer_menu():
             menu_livres()
         elif choix == "2":
             menu_membres()
-        elif choix in {"3", "4"}:
+        elif choix == "3":
+            menu_emprunts()
+        elif choix == "4":
             print("Module non encore branché.")
         else:
             print("Choix invalide, veuillez réessayer.")
