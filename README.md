@@ -2,18 +2,18 @@
 
 ## 1. Présentation du projet
 
-GestBiblio est une application de gestion de bibliothèque développée en Python dans le cadre d'un travail collaboratif.
+GestBiblio est une application de gestion de bibliothèque développée en Python dans le cadre d'un projet collaboratif.
 
-Elle permet de gérer les livres, les membres, les emprunts, les retours et de consulter différentes statistiques sur l'activité de la bibliothèque.
+Elle permet de gérer les livres, les membres, les emprunts et les retours, ainsi que de consulter différentes statistiques sur l'activité de la bibliothèque.
 
-## 2. Objectifs
+## 2. Objectifs du projet
 
 Le projet vise à :
 
 - Gérer les informations relatives aux livres.
 - Enregistrer et gérer les membres de la bibliothèque.
-- Enregistrer les emprunts et les retours de livres.
-- Suivre les emprunts en cours et identifier les retards.
+- Suivre les emprunts et les retours de livres.
+- Identifier les emprunts en retard.
 - Consulter les statistiques liées à l'utilisation de la bibliothèque.
 
 ## 3. Technologies utilisées
@@ -31,10 +31,10 @@ Les contributions sont développées sur des branches Git distinctes, puis propo
 
 ## 5. Membres de l'équipe
 
-- Joël : Coordinateur.
-- Judicaël : Intégrateur.
-- Edson : Responsable qualité.
-- Murielle OUÉDRAOGO : Documentaliste et responsable des statistiques.
+- **Joël** : Coordinateur.
+- **Judicaël** : Intégrateur.
+- **Edson** : Responsable qualité.
+- **Murielle OUÉDRAOGO** : Documentaliste et responsable des statistiques.
 
 ## 6. Fonctionnalités de l'application
 
@@ -61,7 +61,7 @@ Le module Membres permet de :
 Le module Emprunts permet de :
 
 - Enregistrer un emprunt en précisant l'identifiant du livre et celui du membre.
-- Définir une durée d'emprunt, fixée à 14 jours par défaut.
+- Définir une durée d'emprunt de 14 jours par défaut.
 - Vérifier la disponibilité du livre et l'activité du membre avant l'emprunt.
 - Enregistrer le retour d'un livre à partir de l'identifiant de l'emprunt.
 - Afficher les emprunts en cours.
@@ -81,12 +81,12 @@ Le taux d'occupation correspond à la proportion de livres actuellement emprunt�
 
 ## 7. Installation et exécution
 
-### Prérequis
+### 7.1. Prérequis
 
 - Python installé sur la machine.
 - Git pour récupérer le projet.
 
-### Installation
+### 7.2. Récupération du projet
 
 Cloner le dépôt :
 
@@ -96,11 +96,13 @@ Accéder au dossier du projet :
 
 `cd GestBiblio`
 
-Installer les dépendances :
+### 7.3. Installation des dépendances
+
+Exécuter la commande :
 
 `python -m pip install -r requirements.txt`
 
-### Lancement de l'application
+### 7.4. Lancement de l'application
 
 Exécuter la commande :
 
@@ -118,9 +120,9 @@ Chaque module possède un sous-menu. La saisie de 0 permet de revenir au menu pr
 
 ## 8. Exécution des tests
 
-Les tests automatisés permettent de vérifier le bon fonctionnement des différentes fonctionnalités.
+Les tests automatisés permettent de vérifier le bon fonctionnement des différentes fonctionnalités de l'application.
 
-Installer les dépendances si nécessaire :
+Pour installer les dépendances si nécessaire :
 
 `python -m pip install -r requirements.txt`
 
@@ -129,11 +131,12 @@ Pour exécuter l'ensemble des tests depuis la racine du projet :
 `python -m pytest -q`
 
 Les tests couvrent :
-- le stockage JSON ;
-- la gestion des livres ;
-- la gestion des membres ;
-- la gestion des emprunts ;
-- les statistiques.
+
+- Le stockage JSON.
+- La gestion des livres.
+- La gestion des membres.
+- La gestion des emprunts.
+- Les statistiques.
 
 Ils utilisent des fichiers temporaires et ne modifient pas les données de l'application.
 
@@ -142,8 +145,6 @@ Ils utilisent des fichiers temporaires et ne modifient pas les données de l'app
 - **Dépôt GitHub :** https://github.com/Ed-sudo-collab/GestBiblio
 - **Tableau Trello :** https://trello.com/b/coeG40e7/gestbiblio-methodes-collaboratives
 
----
-
 ## 10. Conflit du menu Statistiques
 
 La branche `feature/menu-stats` de U04 — Ajouter le menu Statistiques a été créée depuis `main` avant la fusion de U03 — Ajouter le menu Emprunts.
@@ -151,12 +152,14 @@ La branche `feature/menu-stats` de U04 — Ajouter le menu Statistiques a été 
 Après la fusion de U03, le choix 3 du menu principal ouvrait déjà le menu Emprunts. Sur la branche U04, le choix 3 affichait encore « Module non encore branché », et le choix 4 n'ouvrait pas encore le menu Statistiques. La fusion de `main` dans `feature/menu-stats` a donc créé un conflit dans `main.py`.
 
 **Résolution :**
-- conserver `menu_emprunts()` pour le choix 3 ;
-- relier le choix 4 à `menu_statistiques()`, lui-même relié à `stats.py`.
+
+- Conserver `menu_emprunts()` pour le choix 3.
+- Relier le choix 4 à `menu_statistiques()`, lui-même relié à `stats.py`.
 
 **Vérification :** les menus Emprunts et Statistiques s'ouvrent correctement, la saisie de 0 permet de revenir au menu principal et les tests automatisés passent.
 
-Pull request liée : https://github.com/Ed-sudo-collab/GestBiblio/pull/20
+Pull Request liée : https://github.com/Ed-sudo-collab/GestBiblio/pull/20
 
+---
 
 **GestBiblio — Projet collaboratif de gestion de bibliothèque.**
