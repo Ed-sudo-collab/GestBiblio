@@ -4,7 +4,7 @@ from emprunts import FICHIER as FICHIER_EMPRUNTS
 from stockage import charger
 
 
-def classer_livres_plus_empruntes():
+def livres_plus_empruntes():
     """Classe les livres selon leur nombre total d'emprunts."""
     livres = lister_livres()
     emprunts = charger(FICHIER_EMPRUNTS)
@@ -33,7 +33,7 @@ def classer_livres_plus_empruntes():
 
 
 
-def classer_membres_plus_actifs():
+def membres_plus_actifs():
     """Classe les membres selon leur nombre total d'emprunts."""
     membres = lister_membres()
     emprunts = charger(FICHIER_EMPRUNTS)
