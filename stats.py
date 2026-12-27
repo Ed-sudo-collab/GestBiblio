@@ -27,8 +27,7 @@ def livres_plus_empruntes():
 
     return sorted(
         classement,
-        key=lambda livre: livre["nombre_emprunts"],
-        reverse=True
+        key=lambda livre: (-livre["nombre_emprunts"], livre["id"])
     )
 
 
@@ -56,8 +55,7 @@ def membres_plus_actifs():
 
     return sorted(
         classement,
-        key=lambda membre: membre["nombre_emprunts"],
-        reverse=True
+        key=lambda membre: (-membre["nombre_emprunts"], membre["id"])
     )
 
 
