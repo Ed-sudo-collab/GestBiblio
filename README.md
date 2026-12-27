@@ -84,3 +84,29 @@ Le menu principal GESTBIBLIO s'affiche. Saisir le numéro correspondant :
 ### Quitter (0)
 - Saisir 0 depuis le menu principal pour fermer l'application proprement.
 
+## 9. Tests
+
+Installer pytest si besoin :
+
+pip install -r requirements.txt
+
+Lancer les tests depuis la racine du projet :
+
+python -m pytest -q
+
+Les tests couvrent le stockage JSON, les livres, les membres, les emprunts et les statistiques. Ils utilisent des fichiers temporaires et ne modifient pas les données de l'application.
+
+## 10. Conflit du menu Statistiques
+
+La branche feature/menu-stats de U04 — Ajouter le menu Statistiques a été créée depuis main avant la fusion de U03 — Ajouter le menu Emprunts.
+
+Après la fusion de U03, le choix 3 du menu principal ouvrait déjà le menu Emprunts. Sur la branche de U04, le choix 3 affichait encore « Module non encore branché », et le choix 4 n'ouvrait pas encore le menu Statistiques. La fusion de main dans feature/menu-stats a donc créé un conflit dans main.py.
+
+Résolution :
+- garder menu_emprunts() pour le choix 3 ;
+- brancher le choix 4 sur menu_statistiques(), relié à stats.py.
+
+Vérification : le menu Emprunts et le menu Statistiques s'ouvrent tous les deux, 0 revient au menu principal, et pytest passe.
+
+Pull request du conflit : https://github.com/Ed-sudo-collab/GestBiblio/pull/20
+
