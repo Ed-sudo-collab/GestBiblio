@@ -1,3 +1,10 @@
+from emprunts import (
+    emprunter,
+    lister_emprunts_en_cours,
+    lister_retards,
+    rendre,
+)
+
 from livres import (
     ajouter_livre,
     lister_livres,
@@ -71,7 +78,9 @@ def executer_menu():
             menu_livres()
         elif choix == "2":
             menu_membres()
-        elif choix in {"3", "4"}:
+        elif choix == "3":
+            menu_emprunts()
+        elif choix == "4":
             print("Module non encore branché.")
         else:
             print("Choix invalide, veuillez réessayer.")
@@ -96,7 +105,11 @@ def menu_livres():
             except ValueError:
                 print("Année invalide.")
                 continue
-            livre = ajouter_livre(titre, auteur, annee)
+            try:
+                livre = ajouter_livre(titre, auteur, annee)
+            except ValueError as exc:
+                print(f"Erreur : {exc}")
+                continue
             print(f"Livre ajouté : [{livre['id']}] {livre['titre']}")
         elif choix == "2":
             _afficher_resultats(lister_livres())
@@ -164,6 +177,76 @@ def menu_membres():
             if desinscrire_membre(id_membre):
                 print("Membre désinscrit.")
 
+        elif choix == "0":
+            break
+        else:
+            print("Choix invalide.")
+
+def _afficher_emprunts(emprunts, message_vide="Aucun emprunt trouvé."):
+    if not emprunts:
+        print(message_vide)
+        return
+    for emprunt in emprunts:
+        retour = emprunt.get("date_retour_effective") or "En cours"
+        print(
+            f"[{emprunt['id']}] Livre #{emprunt['livre_id']} "
+            f"| Membre #{emprunt['membre_id']} "
+            f"| Prévu : {emprunt.get('date_retour_prevue')} "
+            f"| Retour : {retour}"
+        )
+
+
+def menu_emprunts():
+    while True:
+        print("\n--- Menu Emprunts ---")
+        print("1. Emprunter un livre")
+        print("2. Rendre un livre")
+        print("3. Afficher les emprunts en cours")
+        print("4. Afficher les emprunts en retard")
+        print("0. Retour")
+        choix = input("Votre choix : ").strip()
+
+        if choix == "1":
+            livre_id = _lire_id("Identifiant du livre : ")
+            if livre_id is None:
+                continue
+            membre_id = _lire_id("Identifiant du membre : ")
+            if membre_id is None:
+                continue
+            duree_str = input("Durée en jours (défaut 14) : ").strip()
+            if duree_str:
+                try:
+                    duree_jours = int(duree_str)
+                except ValueError:
+                    print("Durée invalide.")
+                    continue
+                emprunt = emprunter(livre_id, membre_id, duree_jours=duree_jours)
+            else:
+                emprunt = emprunter(livre_id, membre_id)
+
+            if emprunt is None:
+                print("Emprunt impossible (durée invalide, livre indisponible ou membre introuvable).")
+            else:
+                print(
+                    f"Emprunt enregistré : [{emprunt['id']}] "
+                    f"retour prévu le {emprunt.get('date_retour_prevue')}."
+                )
+        elif choix == "2":
+            emprunt_id = _lire_id("Identifiant de l'emprunt : ")
+            if emprunt_id is None:
+                continue
+            emprunt = rendre(emprunt_id)
+            if emprunt is None:
+                print("Retour impossible (emprunt introuvable ou déjà rendu).")
+            else:
+                print(
+                    f"Livre rendu : [{emprunt['id']}] "
+                    f"({emprunt.get('date_retour_effective')})."
+                )
+        elif choix == "3":
+            _afficher_emprunts(lister_emprunts_en_cours(), "Aucun emprunt en cours.")
+        elif choix == "4":
+            _afficher_emprunts(lister_retards(), "Aucun emprunt en retard.")
         elif choix == "0":
             break
         else:
