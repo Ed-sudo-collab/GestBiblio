@@ -17,6 +17,11 @@ from membres import (
     lister_membres,
     modifier_membre,
 )
+from stats import (
+    livres_plus_empruntes,
+    membres_plus_actifs,
+    taux_occupation,
+)
 
 
 def afficher_menu():
@@ -81,7 +86,7 @@ def executer_menu():
         elif choix == "3":
             menu_emprunts()
         elif choix == "4":
-            print("Module non encore branché.")
+            menu_statistiques()
         else:
             print("Choix invalide, veuillez réessayer.")
 
@@ -260,5 +265,40 @@ def menu_emprunts():
             print("Choix invalide.")
 
 
+def menu_statistiques():
+    while True:
+        print("\n--- Menu Statistiques ---")
+        print("1. Livres les plus empruntés")
+        print("2. Membres les plus actifs")
+        print("3. Taux d'occupation")
+        print("0. Retour")
+        choix = input("Votre choix : ").strip()
+
+        if choix == "1":
+            classement = livres_plus_empruntes()
+            if not classement:
+                print("Aucun livre trouvé.")
+            for livre in classement:
+                print(
+                    f"[{livre['id']}] {livre['titre']} — {livre['auteur']} "
+                    f"({livre['nombre_emprunts']} emprunt(s))"
+                )
+        elif choix == "2":
+            classement = membres_plus_actifs()
+            if not classement:
+                print("Aucun membre trouvé.")
+            for membre in classement:
+                print(
+                    f"[{membre['id']}] {membre['prenom']} {membre['nom']} "
+                    f"({membre['nombre_emprunts']} emprunt(s))"
+                )
+        elif choix == "3":
+            print(f"Taux d'occupation : {taux_occupation()} %")
+        elif choix == "0":
+            break
+        else:
+            print("Choix invalide.")
+
+
 if __name__ == "__main__":
-    executer_menu()
+        executer_menu()
