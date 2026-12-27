@@ -43,3 +43,12 @@ Aucun membre ne doit pousser directement ses modifications sur la branche princi
 - Je relis les PR des autres avec soin.
 - Je ne fusionne pas de code qui casse main.
 
+## 7. Retour d'expérience
+
+Quelle a été notre plus grande difficulté, et comment l'avons-nous surmontée ?
+
+La plus grande difficulté a été le conflit dans main.py entre U03 — Ajouter le menu Emprunts et U04 — Ajouter le menu Statistiques. La branche de U04 avait été créée depuis main avant la fusion de U03. Après cette fusion, le choix 3 ouvrait déjà le menu Emprunts, alors que U04 modifiait encore les choix 3 et 4.
+
+Nous avons surmonté cette difficulté en fusionnant main dans feature/menu-stats, en gardant menu_emprunts() pour le choix 3 et en branchant le choix 4 sur menu_statistiques(). Le conflit a été expliqué dans la pull request de U04, puis vérifié avec le menu et pytest.
+
+
