@@ -22,6 +22,8 @@ def _verifier_livre_et_membre(livre_id, membre_id):
 
 
 def emprunter(livre_id, membre_id, duree_jours=14):
+    if duree_jours < 1:
+        return None
     resultat = _verifier_livre_et_membre(livre_id, membre_id)
     if resultat is None:
         return None
@@ -47,3 +49,50 @@ def emprunter(livre_id, membre_id, duree_jours=14):
     sauvegarder(FICHIER_LIVRES, livres)
 
     return emprunt
+
+def _trouver_emprunt_actif(emprunts, emprunt_id):
+    emprunt = next((e for e in emprunts if e.get("id") == emprunt_id), None)
+    if emprunt is None or emprunt.get("date_retour_effective") is not None:
+        return None
+    return emprunt
+
+def rendre(emprunt_id):
+    emprunts = charger(FICHIER)
+    emprunt = _trouver_emprunt_actif(emprunts, emprunt_id)
+    if emprunt is None:
+        return None
+
+    emprunt["date_retour_effective"] = date.today().isoformat()
+    sauvegarder(FICHIER, emprunts)
+
+    livres = charger(FICHIER_LIVRES)
+    livre = next((l for l in livres if l.get("id") == emprunt.get("livre_id")), None)
+    if livre is not None:
+        livre["disponible"] = True
+        sauvegarder(FICHIER_LIVRES, livres)
+
+    return emprunt
+def lister_emprunts_en_cours():
+    emprunts = charger(FICHIER)
+    return [e for e in emprunts if e.get("date_retour_effective") is None]
+
+def calculer_jours_retard(emprunt, date_reference=None):
+    """Nombre de jours après la date prévue (0 si pas de retard)."""
+    echeance = emprunt.get("date_retour_prevue")
+    if not echeance:
+        return 0
+    if date_reference is None:
+        date_reference = date.today()
+    elif isinstance(date_reference, str):
+        date_reference = date.fromisoformat(date_reference)
+    if isinstance(echeance, str):
+        echeance = date.fromisoformat(echeance)
+    return max((date_reference - echeance).days, 0)
+
+
+def lister_retards(date_reference=None):
+    return [
+        emprunt
+        for emprunt in lister_emprunts_en_cours()
+        if calculer_jours_retard(emprunt, date_reference) > 0
+    ]

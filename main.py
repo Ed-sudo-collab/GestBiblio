@@ -1,3 +1,10 @@
+from emprunts import (
+    emprunter,
+    lister_emprunts_en_cours,
+    lister_retards,
+    rendre,
+)
+
 from livres import (
     ajouter_livre,
     lister_livres,
@@ -9,6 +16,11 @@ from membres import (
     inscrire_membre,
     lister_membres,
     modifier_membre,
+)
+from stats import (
+    livres_plus_empruntes,
+    membres_plus_actifs,
+    taux_occupation,
 )
 
 
@@ -72,10 +84,9 @@ def executer_menu():
         elif choix == "2":
             menu_membres()
         elif choix == "3":
-            print("Module non encore branché.")
+            menu_emprunts()
         elif choix == "4":
-            print("\n--- Menu Statistiques ---")
-            print("Module statistiques en cours d'intégration.")
+            menu_statistiques()
         else:
             print("Choix invalide, veuillez réessayer.")
 
@@ -99,7 +110,11 @@ def menu_livres():
             except ValueError:
                 print("Année invalide.")
                 continue
-            livre = ajouter_livre(titre, auteur, annee)
+            try:
+                livre = ajouter_livre(titre, auteur, annee)
+            except ValueError as exc:
+                print(f"Erreur : {exc}")
+                continue
             print(f"Livre ajouté : [{livre['id']}] {livre['titre']}")
         elif choix == "2":
             _afficher_resultats(lister_livres())
@@ -158,6 +173,112 @@ def menu_membres():
         else:
             print("Choix invalide.")
 
+def _afficher_emprunts(emprunts, message_vide="Aucun emprunt trouvé."):
+    if not emprunts:
+        print(message_vide)
+        return
+    for emprunt in emprunts:
+        retour = emprunt.get("date_retour_effective") or "En cours"
+        print(
+            f"[{emprunt['id']}] Livre #{emprunt['livre_id']} "
+            f"| Membre #{emprunt['membre_id']} "
+            f"| Prévu : {emprunt.get('date_retour_prevue')} "
+            f"| Retour : {retour}"
+        )
+
+
+def menu_emprunts():
+    while True:
+        print("\n--- Menu Emprunts ---")
+        print("1. Emprunter un livre")
+        print("2. Rendre un livre")
+        print("3. Afficher les emprunts en cours")
+        print("4. Afficher les emprunts en retard")
+        print("0. Retour")
+        choix = input("Votre choix : ").strip()
+
+        if choix == "1":
+            livre_id = _lire_id("Identifiant du livre : ")
+            if livre_id is None:
+                continue
+            membre_id = _lire_id("Identifiant du membre : ")
+            if membre_id is None:
+                continue
+            duree_str = input("Durée en jours (défaut 14) : ").strip()
+            if duree_str:
+                try:
+                    duree_jours = int(duree_str)
+                except ValueError:
+                    print("Durée invalide.")
+                    continue
+                emprunt = emprunter(livre_id, membre_id, duree_jours=duree_jours)
+            else:
+                emprunt = emprunter(livre_id, membre_id)
+
+            if emprunt is None:
+                print("Emprunt impossible (durée invalide, livre indisponible ou membre introuvable).")
+            else:
+                print(
+                    f"Emprunt enregistré : [{emprunt['id']}] "
+                    f"retour prévu le {emprunt.get('date_retour_prevue')}."
+                )
+        elif choix == "2":
+            emprunt_id = _lire_id("Identifiant de l'emprunt : ")
+            if emprunt_id is None:
+                continue
+            emprunt = rendre(emprunt_id)
+            if emprunt is None:
+                print("Retour impossible (emprunt introuvable ou déjà rendu).")
+            else:
+                print(
+                    f"Livre rendu : [{emprunt['id']}] "
+                    f"({emprunt.get('date_retour_effective')})."
+                )
+        elif choix == "3":
+            _afficher_emprunts(lister_emprunts_en_cours(), "Aucun emprunt en cours.")
+        elif choix == "4":
+            _afficher_emprunts(lister_retards(), "Aucun emprunt en retard.")
+        elif choix == "0":
+            break
+        else:
+            print("Choix invalide.")
+
+
+def menu_statistiques():
+    while True:
+        print("\n--- Menu Statistiques ---")
+        print("1. Livres les plus empruntés")
+        print("2. Membres les plus actifs")
+        print("3. Taux d'occupation")
+        print("0. Retour")
+        choix = input("Votre choix : ").strip()
+
+        if choix == "1":
+            classement = livres_plus_empruntes()
+            if not classement:
+                print("Aucun livre trouvé.")
+            for livre in classement:
+                print(
+                    f"[{livre['id']}] {livre['titre']} — {livre['auteur']} "
+                    f"({livre['nombre_emprunts']} emprunt(s))"
+                )
+        elif choix == "2":
+            classement = membres_plus_actifs()
+            if not classement:
+                print("Aucun membre trouvé.")
+            for membre in classement:
+                print(
+                    f"[{membre['id']}] {membre['prenom']} {membre['nom']} "
+                    f"({membre['nombre_emprunts']} emprunt(s))"
+                )
+        elif choix == "3":
+            print(f"Taux d'occupation : {taux_occupation()} %")
+        elif choix == "0":
+            break
+        else:
+            print("Choix invalide.")
+
 
 if __name__ == "__main__":
     executer_menu()
+
