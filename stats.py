@@ -69,5 +69,5 @@ def taux_occupation():
 
     empruntes = sum(1 for livre in livres if not livre["disponible"])
 
-    return (empruntes / total) * 100
+    return round((empruntes / total) * 100, 2)
 
