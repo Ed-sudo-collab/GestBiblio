@@ -2,69 +2,133 @@
 
 ## 1. Présentation du projet
 
-GestBiblio est un projet de gestion de bibliothèque réalisé dans le cadre d'un travail collaboratif.
+GestBiblio est une application de gestion de bibliothèque développée en Python dans le cadre d'un travail collaboratif.
 
-Il a pour objectif de faciliter la gestion des livres, des membres, des emprunts et des retours au sein d'une bibliothèque.
+Elle permet de gérer les livres, les membres, les emprunts, les retours et de consulter différentes statistiques sur l'activité de la bibliothèque.
 
 ## 2. Objectifs
 
-Le projet vise notamment à :
+Le projet vise à :
 
 - Gérer les informations relatives aux livres.
-- Enregistrer les membres de la bibliothèque.
-- Suivre les emprunts et les retours.
+- Enregistrer et gérer les membres de la bibliothèque.
+- Enregistrer les emprunts et les retours de livres.
+- Suivre les emprunts en cours et identifier les retards.
 - Consulter les statistiques liées à l'utilisation de la bibliothèque.
 
 ## 3. Technologies utilisées
 
-- Python
-- Git et GitHub pour la gestion du code source.
-- Trello pour l'organisation et le suivi des tâches.
+- **Python** : langage de programmation.
+- **Git et GitHub** : gestion du code source et collaboration.
+- **Trello** : organisation et suivi des tâches.
+- **pytest** : exécution des tests automatisés.
 
 ## 4. Organisation du travail
 
-Le travail est réalisé en équipe. Les tâches sont réparties entre les membres et suivies à l'aide de Trello.
+Le projet est réalisé en équipe. Les tâches sont réparties entre les membres et suivies à l'aide de Trello.
 
-Les contributions sont développées sur des branches Git distinctes, puis proposées à la relecture au moyen de Pull Requests.
+Les contributions sont développées sur des branches Git distinctes, puis proposées à la relecture au moyen de Pull Requests avant leur intégration dans la branche principale.
 
 ## 5. Membres de l'équipe
 
-- Joël : Coordinateur
-- Judicaël : Intégrateur
-- Edson : Responsable qualité
-- Murielle OUÉDRAOGO : Documentaliste
+- Joël : Coordinateur.
+- Judicaël : Intégrateur.
+- Edson : Responsable qualité.
+- Murielle OUÉDRAOGO : Documentaliste et responsable des statistiques.
 
-## 6. Suivi du projet
+## 6. Fonctionnalités de l'application
 
-- Dépôt GitHub : https://github.com/Ed-sudo-collab/GestBiblio
-- Tableau Trello : https://trello.com/b/coeG40e7/gestbiblio-methodes-collaboratives
+### 6.1. Gestion des livres
 
-## 7. État d'avancement
+Le module Livres permet de :
 
-Le projet est en cours de développement. Les fonctionnalités et la documentation seront complétées progressivement au fil des jalons.
+- Ajouter un livre en renseignant son titre, son auteur et son année.
+- Afficher la liste des livres.
+- Rechercher un livre par titre.
+- Rechercher un livre par auteur.
 
-## 8. Utilisation depuis le menu (Jalon 2)
+### 6.2. Gestion des membres
 
-Lancer l'application avec la commande :
+Le module Membres permet de :
 
-python main.py
+- Inscrire un nouveau membre.
+- Afficher la liste des membres.
+- Modifier les informations d'un membre.
+- Désinscrire un membre.
 
-Le menu principal GESTBIBLIO s'affiche. Saisir le numéro correspondant :
+### 6.3. Gestion des emprunts
 
-### Gestion des livres (1)
-- Ouvrir le sous-menu Livres pour :
-  - ajouter un livre (titre, auteur, année) ;
-  - afficher la liste des livres ;
-  - rechercher un livre par titre ou par auteur ;
-- Saisir 0 pour revenir au menu principal.
+Le module Emprunts permet de :
 
-### Gestion des membres (2)
-- Ouvrir le sous-menu Membres pour :
-  - inscrire/ajouter un membre ;
-  - afficher la liste des membres ;
-  - modifier les informations d'un membre ou le désinscrire.
-- Saisir 0 pour revenir au menu principal.
+- Enregistrer un emprunt en précisant l'identifiant du livre et celui du membre.
+- Définir une durée d'emprunt, fixée à 14 jours par défaut.
+- Vérifier la disponibilité du livre et l'activité du membre avant l'emprunt.
+- Enregistrer le retour d'un livre à partir de l'identifiant de l'emprunt.
+- Afficher les emprunts en cours.
+- Identifier les emprunts en retard.
 
-### Quitter (0)
-- Saisir 0 depuis le menu principal pour fermer l'application proprement.
+Lorsqu'un livre est emprunté, il devient indisponible. Après son retour, il redevient disponible.
 
+### 6.4. Statistiques
+
+Le module Statistiques permet de consulter :
+
+- Le classement des livres les plus empruntés.
+- Le classement des membres les plus actifs.
+- Le taux d'occupation de la bibliothèque, exprimé en pourcentage.
+
+Le taux d'occupation correspond à la proportion de livres actuellement empruntés par rapport au nombre total de livres. Il est arrondi à deux décimales. Lorsque la bibliothèque ne contient aucun livre, le taux est égal à 0 %.
+
+## 7. Installation et exécution
+
+### Prérequis
+
+- Python installé sur la machine.
+- Git pour récupérer le projet.
+
+### Installation
+
+Cloner le dépôt :
+
+`git clone https://github.com/Ed-sudo-collab/GestBiblio.git`
+
+Accéder au dossier du projet :
+
+`cd GestBiblio`
+
+Installer les dépendances :
+
+`python -m pip install -r requirements.txt`
+
+### Lancement de l'application
+
+Exécuter la commande :
+
+`python main.py`
+
+Le menu principal s'affiche avec les options suivantes :
+
+1. Gestion des livres
+2. Gestion des membres
+3. Gestion des emprunts
+4. Statistiques
+0. Quitter
+
+Chaque module possède un sous-menu. La saisie de 0 permet de revenir au menu précédent ou de quitter l'application depuis le menu principal.
+
+## 8. Exécution des tests
+
+Les tests automatisés permettent de vérifier le bon fonctionnement des différentes fonctionnalités.
+
+Pour exécuter l'ensemble des tests avec pytest :
+
+`python -m pytest -v`
+
+## 9. Dépôt et suivi du projet
+
+- **Dépôt GitHub :** https://github.com/Ed-sudo-collab/GestBiblio
+- **Tableau Trello :** https://trello.com/b/coeG40e7/gestbiblio-methodes-collaboratives
+
+---
+
+**GestBiblio — Projet collaboratif de gestion de bibliothèque.**
