@@ -120,9 +120,22 @@ Chaque module possède un sous-menu. La saisie de 0 permet de revenir au menu pr
 
 Les tests automatisés permettent de vérifier le bon fonctionnement des différentes fonctionnalités.
 
-Pour exécuter l'ensemble des tests avec pytest :
+Installer les dépendances si nécessaire :
 
-`python -m pytest -v`
+`python -m pip install -r requirements.txt`
+
+Pour exécuter l'ensemble des tests depuis la racine du projet :
+
+`python -m pytest -q`
+
+Les tests couvrent :
+- le stockage JSON ;
+- la gestion des livres ;
+- la gestion des membres ;
+- la gestion des emprunts ;
+- les statistiques.
+
+Ils utilisent des fichiers temporaires et ne modifient pas les données de l'application.
 
 ## 9. Dépôt et suivi du projet
 
@@ -130,5 +143,20 @@ Pour exécuter l'ensemble des tests avec pytest :
 - **Tableau Trello :** https://trello.com/b/coeG40e7/gestbiblio-methodes-collaboratives
 
 ---
+
+## 10. Conflit du menu Statistiques
+
+La branche `feature/menu-stats` de U04 — Ajouter le menu Statistiques a été créée depuis `main` avant la fusion de U03 — Ajouter le menu Emprunts.
+
+Après la fusion de U03, le choix 3 du menu principal ouvrait déjà le menu Emprunts. Sur la branche U04, le choix 3 affichait encore « Module non encore branché », et le choix 4 n'ouvrait pas encore le menu Statistiques. La fusion de `main` dans `feature/menu-stats` a donc créé un conflit dans `main.py`.
+
+**Résolution :**
+- conserver `menu_emprunts()` pour le choix 3 ;
+- relier le choix 4 à `menu_statistiques()`, lui-même relié à `stats.py`.
+
+**Vérification :** les menus Emprunts et Statistiques s'ouvrent correctement, la saisie de 0 permet de revenir au menu principal et les tests automatisés passent.
+
+Pull request liée : https://github.com/Ed-sudo-collab/GestBiblio/pull/20
+
 
 **GestBiblio — Projet collaboratif de gestion de bibliothèque.**
