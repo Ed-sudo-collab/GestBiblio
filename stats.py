@@ -61,7 +61,7 @@ def membres_plus_actifs():
     )
 
 
-def calculer_taux_occupation():
+def taux_occupation():
     """Calcule le pourcentage de livres actuellement empruntés."""
     livres = lister_livres()
     total = len(livres)
