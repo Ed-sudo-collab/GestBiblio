@@ -168,14 +168,21 @@ def menu_membres():
                     f"Membre modifié : [{membre['id']}] "
                     f"{membre['prenom']} {membre['nom']}"
                 )
-
+            else:
+                print("Membre introuvable.")
         elif choix == "4":
             id_membre = _lire_id("Identifiant du membre : ")
             if id_membre is None:
                 continue
 
-            if desinscrire_membre(id_membre):
+            resultat = desinscrire_membre(id_membre)
+
+            if resultat is True:
                 print("Membre désinscrit.")
+            elif resultat is False:
+                print("Ce membre est déjà désinscrit.")
+            else:
+                print("Membre introuvable.")
 
         elif choix == "0":
             break
