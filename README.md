@@ -41,9 +41,9 @@ Les contributions sont développées sur des branches Git distinctes, puis propo
 
 ## 7. État d'avancement
 
-Le projet est en cours de développement. Les fonctionnalités et la documentation seront complétées progressivement au fil des jalons.
+Le jalon 3 est terminé. L'application permet de gérer les livres, les membres, les emprunts et les statistiques depuis le menu principal.
 
-## 8. Utilisation depuis le menu (Jalon 2)
+## 8. Utilisation depuis le menu
 
 Lancer l'application avec la commande :
 
@@ -63,6 +63,22 @@ Le menu principal GESTBIBLIO s'affiche. Saisir le numéro correspondant :
   - inscrire/ajouter un membre ;
   - afficher la liste des membres ;
   - modifier les informations d'un membre ou le désinscrire.
+- Saisir 0 pour revenir au menu principal.
+
+### Gestion des emprunts (3)
+- Ouvrir le sous-menu Emprunts pour :
+  - emprunter un livre (identifiant du livre, identifiant du membre, durée en jours, 14 par défaut) ;
+  - rendre un livre à partir de l'identifiant de l'emprunt ;
+  - afficher les emprunts en cours ;
+  - afficher les emprunts en retard.
+- Un emprunt est refusé si la durée est invalide, si le livre est indisponible ou si le membre est introuvable.
+- Saisir 0 pour revenir au menu principal.
+
+### Statistiques (4)
+- Ouvrir le sous-menu Statistiques pour :
+  - afficher les livres les plus empruntés ;
+  - afficher les membres les plus actifs ;
+  - afficher le taux d'occupation, c'est-à-dire le pourcentage de livres actuellement empruntés.
 - Saisir 0 pour revenir au menu principal.
 
 ### Quitter (0)
