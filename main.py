@@ -96,7 +96,11 @@ def menu_livres():
             except ValueError:
                 print("Année invalide.")
                 continue
-            livre = ajouter_livre(titre, auteur, annee)
+            try:
+                livre = ajouter_livre(titre, auteur, annee)
+            except ValueError as exc:
+                print(f"Erreur : {exc}")
+                continue
             print(f"Livre ajouté : [{livre['id']}] {livre['titre']}")
         elif choix == "2":
             _afficher_resultats(lister_livres())
