@@ -2,108 +2,163 @@
 
 ## 1. Présentation du projet
 
-GestBiblio est un projet de gestion de bibliothèque réalisé dans le cadre d'un travail collaboratif.
+GestBiblio est une application de gestion de bibliothèque développée en Python dans le cadre d'un projet collaboratif.
 
-Il a pour objectif de faciliter la gestion des livres, des membres, des emprunts et des retours au sein d'une bibliothèque.
+Elle permet de gérer les livres, les membres, les emprunts et les retours, ainsi que de consulter différentes statistiques sur l'activité de la bibliothèque.
 
-## 2. Objectifs
+## 2. Objectifs du projet
 
-Le projet vise notamment à :
+Le projet vise à :
 
 - Gérer les informations relatives aux livres.
-- Enregistrer les membres de la bibliothèque.
-- Suivre les emprunts et les retours.
+- Enregistrer et gérer les membres de la bibliothèque.
+- Suivre les emprunts et les retours de livres.
+- Identifier les emprunts en retard.
 - Consulter les statistiques liées à l'utilisation de la bibliothèque.
 
 ## 3. Technologies utilisées
 
-- Python
-- Git et GitHub pour la gestion du code source.
-- Trello pour l'organisation et le suivi des tâches.
+- **Python** : langage de programmation.
+- **Git et GitHub** : gestion du code source et collaboration.
+- **Trello** : organisation et suivi des tâches.
+- **pytest** : exécution des tests automatisés.
 
 ## 4. Organisation du travail
 
-Le travail est réalisé en équipe. Les tâches sont réparties entre les membres et suivies à l'aide de Trello.
+Le projet est réalisé en équipe. Les tâches sont réparties entre les membres et suivies à l'aide de Trello.
 
-Les contributions sont développées sur des branches Git distinctes, puis proposées à la relecture au moyen de Pull Requests.
+Les contributions sont développées sur des branches Git distinctes, puis proposées à la relecture au moyen de Pull Requests avant leur intégration dans la branche principale.
 
 ## 5. Membres de l'équipe
 
-- Joël : Coordinateur
-- Judicaël : Intégrateur
-- Edson : Responsable qualité
-- Murielle OUÉDRAOGO : Documentaliste
+- **Joël** : Coordinateur.
+- **Judicaël** : Intégrateur.
+- **Edson** : Responsable qualité.
+- **Murielle OUÉDRAOGO** : Documentaliste et responsable des statistiques.
 
-## 6. Suivi du projet
+## 6. Fonctionnalités de l'application
 
-- Dépôt GitHub : https://github.com/Ed-sudo-collab/GestBiblio
-- Tableau Trello : https://trello.com/b/coeG40e7/gestbiblio-methodes-collaboratives
+### 6.1. Gestion des livres
 
-## 7. État d'avancement
+Le module Livres permet de :
 
-L'application permet de gérer les livres, les membres, les emprunts et les statistiques depuis le menu principal.
+- Ajouter un livre en renseignant son titre, son auteur et son année.
+- Afficher la liste des livres.
+- Rechercher un livre par titre.
+- Rechercher un livre par auteur.
 
-## 8. Installation
+### 6.2. Gestion des membres
 
-Cloner le dépôt, puis se placer dans le dossier du projet :
+Le module Membres permet de :
 
-git clone https://github.com/Ed-sudo-collab/GestBiblio.git
-cd GestBiblio
+- Inscrire un nouveau membre.
+- Afficher la liste des membres.
+- Modifier les informations d'un membre.
+- Désinscrire un membre.
 
-Installer la dépendance de test indiquée dans requirements.txt :
+### 6.3. Gestion des emprunts
 
-pip install -r requirements.txt
+Le module Emprunts permet de :
 
-pytest est la dépendance utilisée pour lancer les tests.
+- Enregistrer un emprunt en précisant l'identifiant du livre et celui du membre.
+- Définir une durée d'emprunt de 14 jours par défaut.
+- Vérifier la disponibilité du livre et l'activité du membre avant l'emprunt.
+- Enregistrer le retour d'un livre à partir de l'identifiant de l'emprunt.
+- Afficher les emprunts en cours.
+- Identifier les emprunts en retard.
 
-## 9. Lancement
+Lorsqu'un livre est emprunté, il devient indisponible. Après son retour, il redevient disponible.
 
-Lancer l'application avec la commande :
+### 6.4. Statistiques
 
-python main.py
+Le module Statistiques permet de consulter :
 
-Le menu principal GESTBIBLIO s'affiche. Saisir le numéro correspondant :
+- Le classement des livres les plus empruntés.
+- Le classement des membres les plus actifs.
+- Le taux d'occupation de la bibliothèque, exprimé en pourcentage.
 
-### Gestion des livres (1)
-- Ouvrir le sous-menu Livres pour :
-  - ajouter un livre (titre, auteur, année) ;
-  - afficher la liste des livres ;
-  - rechercher un livre par titre ou par auteur ;
-- Saisir 0 pour revenir au menu principal.
+Le taux d'occupation correspond à la proportion de livres actuellement empruntés par rapport au nombre total de livres. Il est arrondi à deux décimales. Lorsque la bibliothèque ne contient aucun livre, le taux est égal à 0 %.
 
-### Gestion des membres (2)
-- Ouvrir le sous-menu Membres pour :
-  - inscrire/ajouter un membre ;
-  - afficher la liste des membres ;
-  - modifier les informations d'un membre ou le désinscrire.
-- Saisir 0 pour revenir au menu principal.
+## 7. Installation et exécution
 
-### Gestion des emprunts (3)
-- Ouvrir le sous-menu Emprunts pour :
-  - emprunter un livre (identifiant du livre, identifiant du membre, durée en jours, 14 par défaut) ;
-  - rendre un livre à partir de l'identifiant de l'emprunt ;
-  - afficher les emprunts en cours ;
-  - afficher les emprunts en retard.
-- Un emprunt est refusé si la durée est invalide, si le livre est indisponible ou si le membre est introuvable.
-- Saisir 0 pour revenir au menu principal.
+### 7.1. Prérequis
 
-### Statistiques (4)
-- Ouvrir le sous-menu Statistiques pour :
-  - afficher les livres les plus empruntés ;
-  - afficher les membres les plus actifs ;
-  - afficher le taux d'occupation, c'est-à-dire le pourcentage de livres actuellement empruntés.
-- Saisir 0 pour revenir au menu principal.
+- Python installé sur la machine.
+- Git pour récupérer le projet.
 
-### Quitter (0)
-- Saisir 0 depuis le menu principal pour fermer l'application proprement.
+### 7.2. Récupération du projet
 
-## 10. Tests
+Cloner le dépôt :
 
-Lancer les tests depuis la racine du projet :
+`git clone https://github.com/Ed-sudo-collab/GestBiblio.git`
 
-python -m pytest -q
+Accéder au dossier du projet :
 
-Les tests couvrent le stockage JSON, les livres, les membres, les emprunts et les statistiques. Ils utilisent des fichiers temporaires et ne modifient pas les données de l'application.
+`cd GestBiblio`
+
+### 7.3. Installation des dépendances
+
+Exécuter la commande :
+
+`python -m pip install -r requirements.txt`
+
+### 7.4. Lancement de l'application
+
+Exécuter la commande :
+
+`python main.py`
+
+Le menu principal s'affiche avec les options suivantes :
+
+1. Gestion des livres
+2. Gestion des membres
+3. Gestion des emprunts
+4. Statistiques
+0. Quitter
+
+Chaque module possède un sous-menu. La saisie de 0 permet de revenir au menu précédent ou de quitter l'application depuis le menu principal.
+
+## 8. Exécution des tests
+
+Les tests automatisés permettent de vérifier le bon fonctionnement des différentes fonctionnalités de l'application.
+
+Pour installer les dépendances si nécessaire :
+
+`python -m pip install -r requirements.txt`
+
+Pour exécuter l'ensemble des tests depuis la racine du projet :
+
+`python -m pytest -q`
+
+Les tests couvrent :
+
+- Le stockage JSON.
+- La gestion des livres.
+- La gestion des membres.
+- La gestion des emprunts.
+- Les statistiques.
+
+Ils utilisent des fichiers temporaires et ne modifient pas les données de l'application.
+
+## 9. Dépôt et suivi du projet
+
+- **Dépôt GitHub :** https://github.com/Ed-sudo-collab/GestBiblio
+- **Tableau Trello :** https://trello.com/b/coeG40e7/gestbiblio-methodes-collaboratives
+
+## 10. Conflit du menu Statistiques
+
+La branche `feature/menu-stats` de U04 — Ajouter le menu Statistiques a été créée depuis `main` avant la fusion de U03 — Ajouter le menu Emprunts.
+
+Après la fusion de U03, le choix 3 du menu principal ouvrait déjà le menu Emprunts. Sur la branche U04, le choix 3 affichait encore « Module non encore branché », et le choix 4 n'ouvrait pas encore le menu Statistiques. La fusion de `main` dans `feature/menu-stats` a donc créé un conflit dans `main.py`.
+
+**Résolution :**
+
+- Conserver `menu_emprunts()` pour le choix 3.
+- Relier le choix 4 à `menu_statistiques()`, lui-même relié à `stats.py`.
+
+**Vérification :** les menus Emprunts et Statistiques s'ouvrent correctement, la saisie de 0 permet de revenir au menu principal et les tests automatisés passent.
+
+Pull Request liée : https://github.com/Ed-sudo-collab/GestBiblio/pull/20
 
 ## 11. Répartition des modules
 
@@ -114,23 +169,6 @@ Les tests couvrent le stockage JSON, les livres, les membres, les emprunts et le
 
 Les parties communes sont `stockage.py`, `main.py` et `tests/`.
 
-## 12. Tableau Trello
+---
 
-Le suivi des tâches se fait sur le tableau Trello :
-
-https://trello.com/b/coeG40e7/gestbiblio-methodes-collaboratives
-
-## 13. Conflit du menu Statistiques
-
-La branche feature/menu-stats de U04 — Ajouter le menu Statistiques a été créée depuis main avant la fusion de U03 — Ajouter le menu Emprunts.
-
-Après la fusion de U03, le choix 3 du menu principal ouvrait déjà le menu Emprunts. Sur la branche de U04, le choix 3 affichait encore « Module non encore branché », et le choix 4 n'ouvrait pas encore le menu Statistiques. La fusion de main dans feature/menu-stats a donc créé un conflit dans main.py.
-
-Résolution :
-- garder menu_emprunts() pour le choix 3 ;
-- brancher le choix 4 sur menu_statistiques(), relié à stats.py.
-
-Vérification : le menu Emprunts et le menu Statistiques s'ouvrent tous les deux, 0 revient au menu principal, et pytest passe.
-
-Pull request du conflit : https://github.com/Ed-sudo-collab/GestBiblio/pull/20
-
+**GestBiblio — Projet collaboratif de gestion de bibliothèque.**
