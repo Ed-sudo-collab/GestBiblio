@@ -79,7 +79,7 @@ def executer_menu():
         if choix == "0":
             print("Au revoir.")
             break
-        if choix == "1":
+        elif choix == "1":
             menu_livres()
         elif choix == "2":
             menu_membres()
@@ -144,30 +144,51 @@ def menu_membres():
             nom = input("Nom : ").strip()
             prenom = input("Prénom : ").strip()
             email = input("Email : ").strip()
-            membre = inscrire_membre(nom, prenom, email)
-            print(f"Membre inscrit : [{membre['id']}] {membre['prenom']} {membre['nom']}")
+            try:
+                membre = inscrire_membre(nom, prenom, email)
+                print(
+                    f"Membre inscrit : [{membre['id']}] "
+                    f"{membre['prenom']} {membre['nom']}"
+                )
+            except ValueError as erreur:
+                print(erreur)
+
         elif choix == "2":
             _afficher_membres(lister_membres())
+
         elif choix == "3":
             id_membre = _lire_id("Identifiant du membre : ")
             if id_membre is None:
                 continue
+
             nom = input("Nouveau nom (laisser vide pour garder) : ").strip() or None
             prenom = input("Nouveau prénom (laisser vide pour garder) : ").strip() or None
             email = input("Nouvel email (laisser vide pour garder) : ").strip() or None
-            membre = modifier_membre(id_membre, nom=nom, prenom=prenom, email=email)
-            if membre is None:
-                print("Membre introuvable.")
+
+            membre = modifier_membre(
+                id_membre, nom=nom, prenom=prenom, email=email
+            )
+            if membre is not None:
+                print(
+                    f"Membre modifié : [{membre['id']}] "
+                    f"{membre['prenom']} {membre['nom']}"
+                )
             else:
-                print(f"Membre modifié : [{membre['id']}] {membre['prenom']} {membre['nom']}")
+                print("Membre introuvable.")
         elif choix == "4":
             id_membre = _lire_id("Identifiant du membre : ")
             if id_membre is None:
                 continue
-            if desinscrire_membre(id_membre):
+
+            resultat = desinscrire_membre(id_membre)
+
+            if resultat is True:
                 print("Membre désinscrit.")
+            elif resultat is False:
+                print("Ce membre est déjà désinscrit.")
             else:
-                print("Membre introuvable ou déjà désinscrit.")
+                print("Membre introuvable.")
+
         elif choix == "0":
             break
         else:
@@ -280,5 +301,4 @@ def menu_statistiques():
 
 
 if __name__ == "__main__":
-    executer_menu()
-
+        executer_menu()
