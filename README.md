@@ -160,6 +160,15 @@ Après la fusion de U03, le choix 3 du menu principal ouvrait déjà le menu Emp
 
 Pull Request liée : https://github.com/Ed-sudo-collab/GestBiblio/pull/20
 
+## 11. Répartition des modules
+
+- GOUMBRI Joël : Livres (`livres.py`)
+- ZERBO Judicaël : Membres (`membres.py`)
+- KABRÉ Edson : Emprunts (`emprunts.py`)
+- OUÉDRAOGO Murielle : Statistiques (`stats.py`)
+
+Les parties communes sont `stockage.py`, `main.py` et `tests/`.
+
 ---
 
 **GestBiblio — Projet collaboratif de gestion de bibliothèque.**
