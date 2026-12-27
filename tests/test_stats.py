@@ -57,3 +57,18 @@ def test_taux_occupation_sans_livre(monkeypatch):
     monkeypatch.setattr(stats, "lister_livres", lambda: [])
 
     assert stats.taux_occupation() == 0
+
+
+def test_taux_occupation_avec_livres_empruntes(monkeypatch):
+    monkeypatch.setattr(
+        stats,
+        "lister_livres",
+        lambda: [
+            {"id": 1, "disponible": False},
+            {"id": 2, "disponible": True},
+            {"id": 3, "disponible": False},
+            {"id": 4, "disponible": True},
+        ],
+    )
+
+    assert stats.taux_occupation() == 50
